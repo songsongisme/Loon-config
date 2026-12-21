@@ -1,20 +1,16 @@
-# Loon 自动配置 - 纯时延自动优选，无手动策略组，全程无需人工干预。
-# Date: 2025-11-08 00:21:37
+# Loon 自动配置 - 纯时延自动优选，无手动策略组。
+# Date: 2026-12-21
 # Author: https://t.me/iKeLee
 # 更多插件可前往 https://hub.kelee.one 安装
 # ----------------------------------------------------------------
-# 2026-10-05 三次更新（更换订阅：linuxlh/xiaoyan 中转线路，纯时延、无手动组）：
-# 1. 订阅已更换为全 TCP 节点（VMess/ws，共 27 个真实节点：日本/新加坡/香港/香港WAP/台湾/印度/美国LA/加拿大/德国/英国），
-#    入口疑似国内中转服务器，适配家宽禁用跨境 UDP 的环境。
-# 2. 面板 TLS 证书无效，订阅行必须保留 skip-cert-verify=true，否则订阅拉取失败。
-# 3. 全球节点过滤器新增排除关键词 过滤，用于剔除占位节点（过滤掉15条线路）。
-# 4. 仅保留一个"全球时延优选"url-test 组：每 300 秒（5 分钟）对全部真实节点测速（容差 50ms），
-#    谁延迟最低走谁；当前节点失效时自动切换到下一个最低时延节点。
-# 5. 移除全部手动策略组与地区分组，所有规则/插件统一指向 全球时延优选。
+# 维护记录：
+# 2026-12-21 同步 v2 插件列表，整理头部维护记录
+# 2026-10-06 规则源切换 blackmatrix7/SukkaW；开启 IPv6；新增 GEOIP,CN 直连兜底
+# 2026-10-05 重构为单一 url-test 策略组（全球时延优选）
+# 2025-11-08 初始配置
 
 [General]
-# IPv6：2026-10-06 应对国内 v6-only 域名（如 v6.zhuanzhuan.com）开启，
-# 否则无 A 记录的域名 GEOIP,CN 永远无 IP 可查、必落 FINAL
+# 应对 v6-only 域名，保证 GEOIP,CN 有 IP 可查
 ip-mode = dual
 ipv6-vif = off
 dns-server = 223.5.5.5,119.29.29.29
@@ -49,33 +45,23 @@ bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,1
 全球时延优选 = url-test,全球节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
 
 [Rule]
-# 当配置文件中没有任何有效策略组时，Loon将使用内置的PROXY策略组
-# 当配置文件中存在有效的策略组时，内置的PROXY策略组将不再允许被调用，仅可使用用户配置的策略组
-# 本地 GEOIP,CN,DIRECT 兜底（2026-10-06 新增）：本地规则优先于远程规则求值，
-# 即使远程 CN REGION 规则拉取/更新失败，国内 IP 也能直连，不会漏到 FINAL
-# 请勿修改远程CN REGION规则的排序甚至删除
+# 本地 GEOIP,CN 直连兜底，勿改动远程 CN REGION 规则顺序
 GEOIP,CN,DIRECT
 FINAL,全球时延优选
 
 [Remote Rule]
-# 2026-10-06 服务规则切换为 blackmatrix7 开源库（kelee 的上游数据源，同源更透明）
-# 首次拉取需代理可用（Loon 自身隧道即可）；断代理环境下更新可加 https://ghproxy.net/ 前缀
-# 广告/挖矿/钓鱼/统计域名 REJECT（SukkaW 精选 368 条，规则级拦截，与 kelee 去广告插件互补）
-# 放在远程规则首位：广告域名优先于其他域名规则命中
+# 广告/挖矿/钓鱼/统计域名 REJECT（SukkaW），置于首位优先命中
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/reject.conf, policy=REJECT, tag=Reject, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list, policy=全球时延优选, tag=Telegram, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list, policy=全球时延优选, tag=TikTok, enabled=true
-# AI 聚合（SukkaW）：OpenAI/Claude/Gemini/Perplexity/Apple Intelligence 一条覆盖，取代原 4 条 bm7 细分规则
+# AI 聚合（SukkaW）
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf, policy=全球时延优选, tag=AI, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Speedtest/Speedtest.list, policy=全球时延优选, tag=Speedtest, enabled=true
-# Apple 全系直连（国区 ID，2026-10-06）：SukkaW 精选规则（日更），
-# push.apple.com/iCloud/App Store/系统更新全部直连，快且省节点流量
-# 偶尔切外区 ID 下载慢时：临时关闭 Apple 这条 tag，流量自动回落到 FINAL 走代理
+# Apple 全系直连（SukkaW）
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_services.conf, policy=DIRECT, tag=Apple, enabled=true
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_cn.conf, policy=DIRECT, tag=AppleCN, enabled=true
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/ip/apple_services.conf, policy=DIRECT, tag=AppleIP, enabled=true
-# ChinaMax 域名库（blackmatrix7，日更）：国内域名免解析直接命中 DIRECT，
-# 不依赖 kelee 可达性；域名类规则优先于 IP 类，放这里不影响前面的域名规则
+# ChinaMax 国内域名直连（blackmatrix7）
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/ChinaMax/ChinaMax.list, policy=DIRECT, tag=ChinaMax, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Lan/Lan.list, policy=DIRECT, tag=LAN, enabled=true
 https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
