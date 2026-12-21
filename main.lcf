@@ -85,26 +85,17 @@ https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGIO
 [Rewrite]
 
 [Script]
-# amdc HTTPDNS 静默回落（2026-10-08 淘宝 feed 隐身根因）：App 借 amdc 拿裸 IP 直连绕过域名层/MITM。
-# 原 [Rule] URL-REGEX REJECT 断连会引发重试风暴（淘宝插件 v8 教训），且会抢在插件静默回落脚本之前杀掉请求；
-# 改为脚本篡改调度响应体（同插件 v9+ 手法）：App 拿 200 但解析失败即静默回落系统 DNS，域名/裸 IP 形态通吃。
-# 脚本按 UA 白名单过滤，非阿里系放行；GEOIP,CN 仅决定路由不影响脚本触发，无需再占 [Rule] 位。
-http-response ^http:\/\/[^\/]+(:\d+)?\/amdc\/mobileDispatch script-path=https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/amdc_fallback.js, requires-body = true, tag = amdc静默回落
 
 [Plugin]
-https://raw.githubusercontent.com/songsongisme/Loon-config/main/Plugins/Zhibo8_remove_ads.lpx, enabled=true
-https://raw.githubusercontent.com/songsongisme/Loon-config/main/Plugins/JD_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/ZhuanZhuan_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/LOL_Bible_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/iMaiCai_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/XiaoHeiHe_remove_ads.lpx, enabled=true
-https://raw.githubusercontent.com/songsongisme/Loon-config/main/Plugins/FleaMarket_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/XiaChuFang_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Weixin_Official_Accounts_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/NeteaseCloudMusic_remove_ads.lpx, enabled=true
-https://raw.githubusercontent.com/songsongisme/Loon-config/main/Plugins/Taobao_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/PuPuMall_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx, enabled=true
@@ -112,7 +103,6 @@ https://kelee.one/Tool/Loon/Lpx/MaiMai_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/QuarkBrowser_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/MrHema_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx, enabled=true
-https://raw.githubusercontent.com/songsongisme/Loon-config/main/Plugins/Amap_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Dewu_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Damai_remove_ads.lpx, enabled=true
