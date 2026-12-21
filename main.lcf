@@ -4,9 +4,9 @@
 # 更多插件可前往 https://hub.kelee.one 安装
 # ----------------------------------------------------------------
 # 维护记录：
-# 2026-12-21 同步 v2 插件列表，整理头部维护记录
+# 2026-12-21 拆分美国/欧洲时延优选，默认美国；同步 v2 插件列表；整理头部维护记录
 # 2026-10-06 规则源切换 blackmatrix7/SukkaW；开启 IPv6；新增 GEOIP,CN 直连兜底
-# 2026-10-05 重构为单一 url-test 策略组（全球时延优选）
+# 2026-10-05 重构为单一 url-test 策略组
 # 2025-11-08 初始配置
 
 [General]
@@ -39,24 +39,26 @@ bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,1
 # 订阅不随本文件下发：Loon 导入时勾选保留订阅，设备端现有订阅继续生效
 
 [Remote Filter]
-全球节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|过滤|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+美国节点 = NameRegex, FilterKey = "美国"
+欧洲节点 = NameRegex, FilterKey = "德国|英国|法国|荷兰|欧洲|瑞士|意大利|西班牙|瑞典|波兰|爱尔兰|比利时|奥地利|芬兰|挪威|丹麦|捷克|葡萄牙|匈牙利|罗马尼亚"
 
 [Proxy Group]
-全球时延优选 = url-test,全球节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+美国时延优选 = url-test,美国节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+欧洲时延优选 = url-test,欧洲节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
 
 [Rule]
 # 本地 GEOIP,CN 直连兜底，勿改动远程 CN REGION 规则顺序
 GEOIP,CN,DIRECT
-FINAL,全球时延优选
+FINAL,美国时延优选
 
 [Remote Rule]
 # 广告/挖矿/钓鱼/统计域名 REJECT（SukkaW），置于首位优先命中
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/reject.conf, policy=REJECT, tag=Reject, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list, policy=全球时延优选, tag=Telegram, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list, policy=全球时延优选, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list, policy=美国时延优选, tag=Telegram, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list, policy=美国时延优选, tag=TikTok, enabled=true
 # AI 聚合（SukkaW）
-https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf, policy=全球时延优选, tag=AI, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Speedtest/Speedtest.list, policy=全球时延优选, tag=Speedtest, enabled=true
+https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf, policy=美国时延优选, tag=AI, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Speedtest/Speedtest.list, policy=美国时延优选, tag=Speedtest, enabled=true
 # Apple 全系直连（SukkaW）
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_services.conf, policy=DIRECT, tag=Apple, enabled=true
 https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_cn.conf, policy=DIRECT, tag=AppleCN, enabled=true
@@ -95,11 +97,11 @@ https://kelee.one/Tool/Loon/Lpx/Zhibo8_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
 https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
 https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=全球时延优选, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=美国时延优选, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=全球时延优选, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=全球时延优选, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=全球时延优选, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=美国时延优选, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=美国时延优选, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=美国时延优选, enabled=true
 
 [Mitm]
 # 证书不随本文件下发：Loon 导入时勾选保留证书，设备端现有 CA 证书继续生效
