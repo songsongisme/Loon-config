@@ -4,7 +4,7 @@
 # 更多插件可前往 https://hub.kelee.one 安装
 # ----------------------------------------------------------------
 # 维护记录：
-# 2026-12-21 拆分美国/欧洲时延优选，默认美国；同步 v2 插件列表；整理头部维护记录
+# 2026-12-21 拆分美国/欧洲时延优选，默认美国；同步 v2 插件列表；整理头部维护记录；迁移美团去广告插件
 # 2026-10-06 规则源切换 blackmatrix7/SukkaW；开启 IPv6；新增 GEOIP,CN 直连兜底
 # 2026-10-05 重构为单一 url-test 策略组
 # 2025-11-08 初始配置
@@ -75,6 +75,7 @@ https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGIO
 [Script]
 
 [Plugin]
+https://raw.githubusercontent.com/songsongisme/Loon-config/main/Plugins/Meituan_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/LOL_Bible_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/iMaiCai_remove_ads.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/XiaoHeiHe_remove_ads.lpx, enabled=true

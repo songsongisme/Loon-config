@@ -1,0 +1,67 @@
+#!name = 美团去广告 v1
+#!desc = 迁移自 ZenmoFeiShi/Qx 的 MT.snippet（2026-10-25）：拦截开屏素材与购物车横幅，隐藏底栏视频/小团，净化搜索热词、我的页推荐、首页弹窗与广告域名。
+#!author = TG@ZenMoFiShi / Loon 迁移
+#!icon = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+#!date = 2026-12-21
+#!loon_version = 3.5.1(998)
+
+[Rule]
+DOMAIN, shark-mt.meituan.com, REJECT
+DOMAIN, shark-default.meituan.com, REJECT
+DOMAIN, shark-dp.meituan.com, REJECT
+DOMAIN, shark-ps.meituan.com, REJECT
+DOMAIN, shark-wm.sankuai.com, REJECT
+DOMAIN, shark.dianping.com, REJECT
+DOMAIN-KEYWORD, mquic-, REJECT
+DOMAIN, httpdnsmultiapi.meituan.com, REJECT
+DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
+DOMAIN, httpdns.meituan.com, REJECT
+DOMAIN, httpdnsvip.meituan.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
+IP-CIDR, 202.90.108.13/32, REJECT
+IP-CIDR, 202.90.110.46/32, REJECT
+IP-CIDR, 202.90.108.69/32, REJECT
+IP-CIDR, 202.90.110.45/32, REJECT
+IP-CIDR, 202.90.108.68/32, REJECT
+IP-CIDR, 202.90.110.48/32, REJECT
+IP-CIDR, 202.90.108.67/32, REJECT
+IP-CIDR, 202.90.110.36/32, REJECT
+IP-CIDR, 202.90.108.54/32, REJECT
+IP-CIDR, 202.90.108.55/32, REJECT
+IP-CIDR, 203.76.217.51/32, REJECT
+IP-CIDR, 203.76.217.53/32, REJECT
+IP-CIDR, 203.76.217.241/32, REJECT
+IP-CIDR, 203.76.217.243/32, REJECT
+IP-CIDR, 103.202.146.30/32, REJECT
+IP-CIDR, 103.202.146.49/32, REJECT
+IP-CIDR, 101.50.8.64/32, REJECT
+IP-CIDR, 103.63.160.64/32, REJECT
+IP-CIDR, 103.63.160.69/32, REJECT
+IP-CIDR, 103.37.155.77/32, REJECT
+IP-CIDR, 103.37.155.60/32, REJECT
+IP-CIDR, 111.230.0.200/32, REJECT
+IP-CIDR, 139.9.47.231/32, REJECT
+IP-CIDR, 121.37.4.167/32, REJECT
+IP-CIDR, 119.29.126.219/32, REJECT
+IP-CIDR, 106.55.217.56/32, REJECT
+IP-CIDR, 103.37.152.224/32, REJECT
+IP-CIDR, 119.29.48.215/32, REJECT
+IP-CIDR, 42.193.128.160/32, REJECT
+IP-CIDR6, 2405:1480:3000:303b::303b/128, REJECT
+IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT
+IP-CIDR6, 2405:1480:1000:4::15/128, REJECT
+IP-CIDR6, 2402:4e00:40:40::2:373/128, REJECT
+
+[Script]
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)/i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display/i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\//i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry/i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/i then script("https://raw.githubusercontent.com/songsongisme/Loon-config/main/Scripts/Meituan_remove_ads.js") with requires_body=true
+
+[MITM]
+hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com
